@@ -1,0 +1,19 @@
+name: Validação manual (sem deploy)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validar:
+    # Ative somente após confirmar franquia e bloqueio de gastos adicionais.
+    if: ${{ vars.PACKSTREE_CI_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run validate:full
+      - run: npm audit --omit=dev --audit-level=high

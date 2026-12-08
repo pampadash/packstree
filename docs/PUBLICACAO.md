@@ -1,0 +1,11 @@
+# Publicação — PACKSTREE 1.0.0
+
+Candidato, não lançamento. Hospedagem proposta: Cloudflare Pages Free, Direct Upload, projeto packstree, origem https://packstree.pages.dev/ (a confirmar). Sem Functions, backend, analytics ou serviços tarifados. Rever plano, condições e fluxos de metadados técnicos; não presumir conformidade integral com LGPD. Aprovar minutas jurídicas e OG antes do lançamento.
+
+Repositório independente privado durante a preparação. Não versionar dist, backups, arquivos de entrega, .env ou release-config.json. CI manual em main, variável PACKSTREE_CI_ENABLED=true somente com franquia e orçamento zero bloqueado. `npm ci`, `npm run validate:full`, `npm audit --omit=dev --audit-level=high`. Confirmar job realmente executado e aprovado, não ignorado.
+
+Homologar no Windows: criação e download ZIP com dados fictícios, verificação original/alterado, histórico, revisão, lixeira, backup/restauração, impressão A4 e links institucionais. Confirmar rede sem upload de conteúdo. Hashes não certificam autoria, aceite ou entrega; ZIP não criptografado, método STORE. Ficha usa impressão nativa. Nenhuma dependência npm; fontes de sistema, OG é imagem rasterizada, não distribui fontes.
+
+Após autorização expressa e evidências reais, copiar release-config.example.json para release-config.json (ignorado pelo Git). Preencher base HTTPS de produção confirmada, flags verdadeiras somente quando efetivamente satisfeitas, URL da CI aprovada e texto de privacidade revisado com ressalvas reais. O gate não verifica a veracidade das declarações. `npm run build:release` valida, aplica SEO, vigência, CSP e allowlist; não publica. Build padrão permanece noindex. Tag anotada v1.0.0 e release somente após autorização e validação. Upload manual exclusivamente de dist: `npx wrangler@4.171.1 pages deploy dist --project-name=packstree --branch=main`. Confirmar URL, HTTPS, cabeçalhos, quatro páginas públicas, links, downloads e verificação ZIP. Não modificar os demais projetos.
+
+Referências: https://developers.cloudflare.com/pages/get-started/direct-upload/ ; https://developers.cloudflare.com/pages/functions/pricing/ ; https://www.cloudflare.com/privacypolicy/ ; https://www.cloudflare.com/cloudflare-customer-dpa/ ; https://www.gov.br/anpd/pt-br/assuntos/assuntos-internacionais/transferencia-internacional-de-dados .

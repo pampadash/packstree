@@ -1,0 +1,6 @@
+import {readFileSync} from 'node:fs';import {resolve} from 'node:path';import {releaseConfig,files,headers} from './production-site.mjs';import {pages} from './production-site.mjs';
+const c=JSON.parse(readFileSync('release-config.json','utf8'));const base=releaseConfig(c,JSON.parse(readFileSync('package.json','utf8')).version);const list=files('dist');const read=p=>readFileSync(resolve('dist',p),'utf8');
+const urls=pages.map(p=>new URL(p.replace(/index\.html$/,''),base).href);
+for(const [i,p] of pages.entries()){const h=read(p);if(!h.includes('content="index,follow"')||!h.includes('rel="canonical" href="'+urls[i]+'"')||!h.includes('property="og:image" content="'+new URL('og.png',base).href+'"')||/noindex|NÃO VIGENTE|MINUTA PARA REVISÃO/i.test(h))throw Error('SEO ou vigência inválida: '+p);}
+if(read('_headers')!==headers()||!read('404.html').includes('noindex,nofollow')||read('robots.txt')!=='User-agent: *\nAllow: /\nSitemap: '+new URL('sitemap.xml',base).href+'\n'||JSON.stringify([...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))!==JSON.stringify(urls))throw Error('Cabeçalhos ou sitemap inválidos');
+console.log('Gate técnico de produção aprovado. Nenhum deploy automático.');

@@ -1,0 +1,3 @@
+# PACKSTREE — PACOTES DE ENTREGA
+
+Prévia de composição local de pacotes ZIP.

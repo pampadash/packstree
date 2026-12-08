@@ -1,0 +1,2 @@
+import {cpSync,mkdirSync,rmSync,readFileSync} from 'node:fs';
+rmSync('dist',{recursive:true,force:true});mkdirSync('dist');cpSync('public','dist',{recursive:true});cpSync('src','dist/src',{recursive:true});cpSync('index.html','dist/index.html');if(!readFileSync('dist/index.html','utf8').includes('noindex,nofollow'))throw Error('Prévia deve permanecer não indexável.');console.log('Build estático em dist. Prévia não indexável.');

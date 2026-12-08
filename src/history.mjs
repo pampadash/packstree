@@ -1,0 +1,8 @@
+// Metadados somente; substituições atômicas numa única transação IndexedDB.
+import {applyChange,normalizeRecord,validateRecords} from './history-model.mjs';
+function open(){return new Promise((resolve,reject)=>{const r=indexedDB.open('packstree-workspace-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('records',{keyPath:'id'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(Error('Banco bloqueado por outra aba.'))})}
+export async function records(){const db=await open();try{return await new Promise((resolve,reject)=>{const r=db.transaction('records').objectStore('records').getAll();r.onsuccess=()=>resolve(r.result.map(normalizeRecord).sort((a,b)=>b.created.localeCompare(a.created)));r.onerror=()=>reject(r.error)})}finally{db.close()}}
+async function mutate(fn){const db=await open();try{return await new Promise((resolve,reject)=>{const tx=db.transaction('records','readwrite'),s=tx.objectStore('records'),r=s.getAll();let reason;r.onsuccess=()=>{try{const next=fn(r.result);s.clear();for(const value of next)s.add(value)}catch(e){reason=e;tx.abort()}};tx.oncomplete=resolve;tx.onabort=()=>reject(reason||tx.error||Error('Falha no armazenamento.'));tx.onerror=()=>reject(tx.error)})}finally{db.close()}}
+export async function change(action,value){return mutate(all=>applyChange(all,action,normalizeRecord(value)))}
+export async function replaceRecords(input,expected){const next=await validateRecords(input);return mutate(all=>{if(JSON.stringify(all.map(normalizeRecord).sort((a,b)=>a.id.localeCompare(b.id)))!==expected)throw Error('Histórico mudou em outra aba. Confira novamente.');return next})}
+export const historySnapshot=all=>JSON.stringify(all.map(normalizeRecord).sort((a,b)=>a.id.localeCompare(b.id)));

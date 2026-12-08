@@ -1,0 +1,12 @@
+{
+  "provider": "cloudflare-pages",
+  "base": "https://packstree.pages.dev/",
+  "staticOnly": true,
+  "zeroCostConfirmed": false,
+  "privacyReviewed": false,
+  "legalApproved": false,
+  "browserValidated": false,
+  "publishAuthorized": false,
+  "ciRun": "",
+  "privacyStatement": ""
+}
